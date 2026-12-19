@@ -1,3 +1,9 @@
 # 專案層級 Streamlit 設定
 [browser]
 gatherUsageStats = false   # 不送使用統計
+
+[server]
+address = "localhost"      # 只有這台電腦連得到；不開放給同一個網路的其他裝置
+
+[client]
+toolbarMode = "viewer"     # 不顯示 Deploy 等開發用按鈕

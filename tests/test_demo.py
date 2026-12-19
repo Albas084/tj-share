@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -75,3 +76,9 @@ def test_portfolio_page_without_benchmark_prices(demo, tmp_path, monkeypatch):
     at = AppTest.from_file(str(page), default_timeout=60).run()
     assert not at.exception
     assert any("大盤基準" in i.value for i in at.info)
+
+
+def test_streamlit_stays_local_and_sends_no_stats():
+    cfg = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text("utf-8"))
+    assert cfg["server"]["address"] == "localhost"
+    assert cfg["browser"]["gatherUsageStats"] is False
