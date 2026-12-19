@@ -1,0 +1,35 @@
+[project]
+name = "tj"
+version = "0.1.0"
+description = "台股＋美股交易日誌：匯入元大與 IBKR 對帳單，看換成台幣的損益（只在本機；不下單、不連券商）"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pandas>=3.1.1",
+    "pdfplumber>=0.11.11",
+    "plotly>=7.2.0",
+    "streamlit>=1.67.0",
+    "tzdata>=2025.2; sys_platform == 'win32'",
+    "yfinance>=1.8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "reportlab>=5.1.2",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

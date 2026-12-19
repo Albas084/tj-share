@@ -1,0 +1,16 @@
+# 資產成長儀表板設定（app/pages/4_資產成長.py、scripts/portfolio_report.py 共用）
+#
+# 無風險利率：年化、小數（0.015 = 1.5%），用在 Sharpe、Sortino、Alpha。
+# 預設 0（第一段口徑）；畫面與手機版都會標示目前用的值。改了不用重抓價格。
+risk_free_rate = 0.0
+
+# 風險儀表上限（4_資產成長頁頂端；超過就標紅＋一句現況描述，不是投資建議）
+# single＝單一標的占總市值、market＝單一市場（台股／美股）占總市值、drawdown＝目前距前高。
+[risk]
+single = 0.25
+market = 0.70
+drawdown = -0.20
+# 帳戶熔斷：淨值距前高 ≤ breaker_dd → 提示「部位減半」，
+# 淨值站回 breaker_ma 日均線才解除。只顯示狀態，不自動下單。
+breaker_dd = -0.20
+breaker_ma = 50

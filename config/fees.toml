@@ -1,0 +1,51 @@
+# 費用設定
+#   [tw]             台股（元大）→ tj.core.fees.TwFeeProfile
+#   [us_ibkr_tiered] 美股（IBKR Pro Tiered）→ tj.core.us_fees.UsFeeProfile
+#
+# 改完存檔，重新整理 Streamlit 頁面即生效。表單永遠可以「手動輸入費用」，以對帳單為準。
+
+# ---------------------------------------------------------------------------
+# 台股（元大）：匯入的交易一律用對帳單上的實際費用，這裡只影響手動輸入的試算。
+# 請把 fee_discount 改成你自己的折扣（例：六折 = 0.6；不打折 = 1.0）。
+# ---------------------------------------------------------------------------
+[tw]
+fee_rate = 0.001425          # 手續費率（公告上限 0.1425%）
+fee_discount = 1.0           # 你的手續費折扣；1.0 = 不打折
+fee_min = 20                 # 整股最低手續費（元）
+odd_lot_fee_min = 1          # 零股最低手續費（元）
+sell_tax_rate = 0.003        # 一般股票賣出證交稅 0.3%
+etf_sell_tax_rate = 0.001    # ETF 賣出證交稅 0.1% —— 待確認（債券 ETF 是否停徵不確定）
+daytrade_tax_rate = 0.0015   # 現股當沖賣出證交稅 0.15%
+daytrade_tax_until = 2027-12-31  # 當沖減半實施期限（中央社 2026-03 報導）；之後是否延長不確定
+
+# 捨入規則："half_up"（四捨五入到元）或 "floor"（無條件捨去到元）
+fee_rounding = "floor"
+tax_rounding = "floor"
+
+# ---------------------------------------------------------------------------
+# 美股（IBKR Pro、股票階梯式 Tiered、現金帳戶）
+# ⚠ 以下全部是「估算用預設值」，不是 IBKR 官方現值：
+#   - 自動讀取 IBKR 官方價目頁時網站回 HTTP 403 → 無法自動查證；數值來自一般公開資訊的記憶。
+#   - 監管費（SEC fee、FINRA TAF）每年會調整。
+#   - 每一個數值都「請用 IBKR Activity Statement 確認」。
+# 以對帳單為準：表單勾「手動輸入費用」，填 Activity Statement 的 Commission／Fees。
+# 金額單位：美元（USD）。
+# ---------------------------------------------------------------------------
+[us_ibkr_tiered]
+commission_per_share = 0.0035    # 每股佣金（月成交量 ≤ 300,000 股那一階）—— 請用 IBKR Activity Statement 確認
+commission_min = 0.35            # 每筆最低佣金 —— 請用 IBKR Activity Statement 確認
+commission_max_pct = 0.01        # 每筆佣金上限 = 交易金額 × 1% —— 請用 IBKR Activity Statement 確認
+clearing_per_share = 0.0002      # 清算費（NSCC/DTC）每股 —— 請用 IBKR Activity Statement 確認
+exchange_per_share = 0.0         # 交易所費用每股：依路由與掛單/吃單而異（可能為負＝回扣），預設 0 —— 請用 IBKR Activity Statement 確認
+pass_through_pct_of_commission = 0.0  # 轉嫁費（佔佣金比例，例如 FINRA pass-through）；是否仍收取不確定，預設 0 —— 請用 IBKR Activity Statement 確認
+sec_fee_rate = 0.0000278         # 賣出 SEC 規費 = 賣出金額 × 費率（每年調整，可能曾調為 0）—— 請用 IBKR Activity Statement 確認
+finra_taf_per_share = 0.000166   # 賣出 FINRA TAF 每股 —— 請用 IBKR Activity Statement 確認
+finra_taf_max = 8.30             # FINRA TAF 每筆上限 —— 請用 IBKR Activity Statement 確認
+
+# 捨入到「分」（0.01 美元）的方式："half_up"、"floor"、"ceil"
+commission_rounding = "half_up"  # 佣金、清算、交易所、轉嫁費 —— 待確認
+regulatory_rounding = "ceil"     # SEC fee、FINRA TAF 一般是進位到分 —— 待確認
+
+# 手動輸入交易的估算（匯入的交易用對帳單實際費用，不受影響）
+drip_commission_min_pct = 0.001     # 股息再投資零股買進：最低佣金 = min(commission_min, 交易金額 × 0.1%)
+exchange_per_share_fallback = 0.003 # 交易所費用每股：優先用資料庫已匯入 IBKR 交易的歷史平均；沒有歷史資料時用此值 —— 估計值，非官方

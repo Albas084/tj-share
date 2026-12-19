@@ -1,0 +1,27 @@
+# 資料（資料庫、截圖、匯入檔、備份）—— 絕不 commit
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# 祕密與憑證
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+
+# Python / 工具
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# 匯出與報表
+exports/
+reports/

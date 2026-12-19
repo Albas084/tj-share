@@ -1,0 +1,3 @@
+# 專案層級 Streamlit 設定
+[browser]
+gatherUsageStats = false   # 不送使用統計
