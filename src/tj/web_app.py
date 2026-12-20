@@ -273,7 +273,7 @@ async def _import_page(root: Path) -> None:
             )
             go = st.form_submit_button("匯入元大")
         if go:
-            await _run_import(files, ".pdf", lambda d: _yuanta(root, d, account, password))
+            await _run_import(root, files, ".pdf", lambda d: _yuanta(root, d, account, password))
 
     st.subheader("IBKR")
     with st.form(f"ibkr{n}", clear_on_submit=True):
@@ -286,7 +286,7 @@ async def _import_page(root: Path) -> None:
         account = st.text_input("帳戶名稱（自己取，不要填帳號）", "IBKR", key="ibkr_account")
         go = st.form_submit_button("匯入 IBKR")
     if go:
-        await _run_import(files, ".csv", lambda d: _ibkr(root, d, account))
+        await _run_import(root, files, ".csv", lambda d: _ibkr(root, d, account))
 
 
 async def _discount_form(root: Path, current: float | None) -> None:
@@ -306,23 +306,32 @@ async def _discount_form(root: Path, current: float | None) -> None:
             await _save_and_rerun()
 
 
-async def _run_import(files: list[Any], suffix: str, work: Any) -> None:
+def _none_read(errors: list[str]) -> ValueError:
+    """一個檔案都讀不出來：不算匯入，畫面也不能說「已存檔」。"""
+    more = f"（另外還有 {len(errors) - 5} 個檔案也讀不出來）" if len(errors) > 5 else ""
+    return ValueError("；".join(errors[:5]) + more)
+
+
+async def _run_import(root: Path, files: list[Any], suffix: str, work: Any) -> None:
     if not files:
         st.error("還沒有選檔案。")
         return
     with st.spinner("匯入中…檔案多的話要等一下，請不要關掉分頁"):
+        existed = web_store.db_file(root).is_file()
         await asyncio.sleep(0.1)  # 先讓「匯入中」顯示出來，解析時畫面不會更新
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 _write_uploads(Path(tmp), files, suffix)
                 messages = work(Path(tmp))
-        except ValueError as e:
-            st.error(f"沒有匯入：{e}")
-            return
         except Exception as e:
-            st.error(f"匯入失敗（{type(e).__name__}），資料沒有變動。可能是對帳單格式不同。")
+            if not existed:  # 第一次匯入就失敗：不留空的資料庫
+                web_store.db_file(root).unlink(missing_ok=True)
+            if isinstance(e, ValueError):
+                st.error(f"沒有匯入：{e}")
+            else:
+                st.error(f"匯入失敗（{type(e).__name__}），資料沒有變動。可能是對帳單格式不同。")
             return
-        await _save_and_rerun(*messages)
+        await _save_and_rerun(*messages, ("info", "按「結果」看數字。"))
 
 
 def _outcome_messages(outcome: db.ImportOutcome | None) -> list[tuple[str, str]]:
@@ -342,6 +351,16 @@ def _outcome_messages(outcome: db.ImportOutcome | None) -> list[tuple[str, str]]
         out.append(
             ("warning", f"{len(outcome.possible_duplicates)} 筆可能和已有的交易重複，請核對。")
         )
+    lost = outcome.dividends.unmatched if outcome.dividends else []
+    if lost:
+        names = "、".join(sorted({i.symbol or "（未知）" for i in lost})[:10])
+        out.append(
+            (
+                "warning",
+                f"{len(lost)} 筆股利或預扣稅找不到當時的持股（{names}），沒有算進股利。"
+                "把更早的對帳單匯入就會補上。",
+            )
+        )
     out += [("warning", w) for w in outcome.warnings]
     return out
 
@@ -356,10 +375,10 @@ def _yuanta(root: Path, folder: Path, account: str, password: str) -> list[tuple
         use_cache=False,
     )
     ok = [f for f in report.files if not f.error]
-    out = []
-    if ok:
-        new, dup = sum(f.new for f in ok), sum(f.duplicate for f in ok)
-        out.append(("info", f"讀了 {len(ok)} 個檔案：新增 {new} 筆成交、{dup} 筆之前匯過。"))
+    if not ok:
+        raise _none_read([f.error for f in report.files])
+    new, dup = sum(f.new for f in ok), sum(f.duplicate for f in ok)
+    out = [("info", f"讀了 {len(ok)} 個檔案：新增 {new} 筆成交、{dup} 筆之前匯過。")]
     out += [("error", f.error) for f in report.files if f.error]
     skipped = sum(len(f.unsupported) for f in ok)
     if skipped:
@@ -379,6 +398,8 @@ def _ibkr(root: Path, folder: Path, account: str) -> list[tuple[str, str]]:
         folder, account=account, commit=True, db_path=web_store.db_file(root)
     )
     ok = [f for f in report.files if not f.read_error]
+    if not ok:
+        raise _none_read([f"{f.label}：{f.read_error}" for f in report.files])
     new, dup = sum(f.new for f in ok), sum(f.duplicate for f in ok)
     cash = sum(f.cash_new for f in ok)
     out = [
