@@ -11,6 +11,7 @@ import asyncio
 import io
 import logging
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -21,10 +22,11 @@ import streamlit as st
 from tj import config, db, web_store, web_summary
 from tj.backup import today_taipei
 from tj.core.fx import FxTable, load_fx_table
+from tj.importers import ibkr, yuanta_run
 from tj.importers import run as ibkr_run
-from tj.importers import yuanta_run
 
 SAVE_TIMEOUT = 60
+_IBKR_RE = re.compile(r"^\ufeff?\"?(Statement|Trades)\"?,", re.M)  # 英文版 Activity Statement 才有
 DEMO_ROOT = Path(tempfile.gettempdir()) / "tj-demo"
 SAVE_FAILED = (
     "改動還沒有存進瀏覽器（可能是空間不足，或用了無痕視窗）。"
@@ -331,7 +333,9 @@ async def _run_import(root: Path, files: list[Any], suffix: str, work: Any) -> N
             else:
                 st.error(f"匯入失敗（{type(e).__name__}），資料沒有變動。可能是對帳單格式不同。")
             return
-        await _save_and_rerun(*messages, ("info", "按「結果」看數字。"))
+        if _load_trades(root):
+            messages.append(("info", "按「結果」看數字。"))
+        await _save_and_rerun(*messages)
 
 
 def _outcome_messages(outcome: db.ImportOutcome | None) -> list[tuple[str, str]]:
@@ -378,6 +382,9 @@ def _yuanta(root: Path, folder: Path, account: str, password: str) -> list[tuple
     if not ok:
         raise _none_read([f.error for f in report.files])
     new, dup = sum(f.new for f in ok), sum(f.duplicate for f in ok)
+    used = any(f.new or f.duplicate or f.unsupported or f.unmatched_retry for f in ok)
+    if not used and not report.months and report.warnings:  # 打得開，但不是這種對帳單
+        raise _none_read(report.warnings)
     out = [("info", f"讀了 {len(ok)} 個檔案：新增 {new} 筆成交、{dup} 筆之前匯過。")]
     out += [("error", f.error) for f in report.files if f.error]
     skipped = sum(len(f.unsupported) for f in ok)
@@ -394,12 +401,23 @@ def _yuanta(root: Path, folder: Path, account: str, password: str) -> list[tuple
 
 
 def _ibkr(root: Path, folder: Path, account: str) -> list[tuple[str, str]]:
+    # 解析程式會略過不認得的內容，所以拿錯檔案要在這裡先擋，不然會變成「匯入成功 0 筆」
+    wrong = []
+    for path in sorted(folder.iterdir()):
+        if not _IBKR_RE.search(path.read_bytes().decode("utf-8", "replace")):
+            wrong.append(
+                f"{ibkr.mask(path.name)}：不像 IBKR 的 Activity Statement"
+                "（下載時格式選 CSV、語言選英文）"
+            )
+            path.unlink()
+    if not any(folder.iterdir()):
+        raise _none_read(wrong)
     report = ibkr_run.run_import(
         folder, account=account, commit=True, db_path=web_store.db_file(root)
     )
     ok = [f for f in report.files if not f.read_error]
     if not ok:
-        raise _none_read([f"{f.label}：{f.read_error}" for f in report.files])
+        raise _none_read(wrong + [f"{f.label}：{f.read_error}" for f in report.files])
     new, dup = sum(f.new for f in ok), sum(f.duplicate for f in ok)
     cash = sum(f.cash_new for f in ok)
     out = [
@@ -409,6 +427,7 @@ def _ibkr(root: Path, folder: Path, account: str) -> list[tuple[str, str]]:
             f"{dup} 筆成交之前匯過。",
         )
     ]
+    out += [("error", w) for w in wrong]
     for f in report.files:
         if f.read_error:
             out.append(("error", f"{f.label}：{f.read_error}"))
