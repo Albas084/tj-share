@@ -1,0 +1,72 @@
+# 每個工作天抓央行匯率，重新打包網頁版並部署到 GitHub Pages。
+# 第一次使用前：repo 的 Settings → Pages → Source 選「GitHub Actions」。
+name: 部署網頁版
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 9 * * 1-5" # 台灣 17:37，央行收盤匯率公布之後
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # action 都鎖 commit，標籤被改掉也不受影響
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uv sync --locked
+      - name: 測試
+        if: github.event_name != 'schedule'
+        run: uv run --locked pytest -q
+      - name: 拿回之前抓過的匯率（只補新的日期）
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fx
+          key: fx-${{ github.run_id }}
+          restore-keys: fx-
+      - name: 拿回下載過的套件（打包時會再核對雜湊）
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/tj-web
+          key: tj-web-${{ hashFiles('web/lock.json') }}
+      - name: 抓匯率
+        run: |
+          mkdir -p fx
+          if ! uv run --locked python scripts/fetch_fx_cbc.py --since 2015-01-01 --out fx/usd_twd_cbc.csv; then
+            # 抓不到就用上次的；連上次的都沒有才停
+            test -s fx/usd_twd_cbc.csv
+            echo "::warning::這次抓不到央行匯率，先用上次的"
+          fi
+      - name: 打包
+        run: uv run --locked python scripts/build_web.py --fx fx/usd_twd_cbc.csv
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
