@@ -8,6 +8,8 @@
 
 ## 網頁版（不用安裝）
 
+**https://albas084.github.io/tj-share/**
+
 用電腦的瀏覽器打開就能用，第一次要下載約 60 MB。在 Chromium 系列（Chrome、Edge）測過；Firefox、Safari 和手機還沒測。
 
 - **對帳單、密碼和交易都不會上傳。** 程式在你的瀏覽器裡執行，網頁只准連自己的網站（用 CSP 擋掉其他連線）。
@@ -128,3 +130,7 @@ uv run ruff format --check .
 ```
 
 測試只用合成資料。請不要把對帳單、`data/` 或 `.env` 放進 git。
+
+## 授權
+
+MIT，全文在 [LICENSE](LICENSE)。網頁版用到的第三方套件各有自己的授權，列在 `web/THIRD_PARTY.txt`。

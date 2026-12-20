@@ -3,6 +3,7 @@ name = "tj"
 version = "0.1.0"
 description = "台股＋美股交易日誌：匯入元大與 IBKR 對帳單，看換成台幣的損益（只在本機；不下單、不連券商）"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
     "pandas>=3.1.1",
