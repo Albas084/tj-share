@@ -1,0 +1,9 @@
+本網站一併放了下列第三方軟體，各自適用原本的授權；版本、來源與雜湊見原始碼的 web/lock.json。
+
+- stlite（Apache License 2.0）https://github.com/whitphx/stlite
+- Streamlit（Apache License 2.0）https://github.com/streamlit/streamlit
+- Pyodide（Mozilla Public License 2.0）https://github.com/pyodide/pyodide
+- Python（PSF License）https://www.python.org/
+- 其他 Python 套件：授權檔在各 .whl 裡（副檔名改成 .zip 就能打開）
+
+匯率資料來源：中央銀行「新臺幣對美元銀行間成交之收盤匯率」。

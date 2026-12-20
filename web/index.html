@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: data: 'wasm-unsafe-eval'; worker-src 'self' blob: data:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股＋美股交易日誌</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./stlite/stlite.css">
+<style>
+#notice { font-family: system-ui, sans-serif; max-width: 36rem; margin: 20vh auto 0; padding: 0 1rem; line-height: 1.7; }
+#notice button { font: inherit; padding: .4rem 1rem; }
+</style>
+</head>
+<body>
+<div id="notice">
+<p id="notice-text">載入中…第一次要下載約 60 MB，請等一下。</p>
+<button id="retry" hidden>重新載入</button>
+<noscript>這個網頁需要開啟 JavaScript。程式只在你的瀏覽器裡執行。</noscript>
+</div>
+<div id="root"></div>
+<script type="module" src="./boot.js?v=__VERSION__"></script>
+</body>
+</html>

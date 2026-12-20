@@ -1,0 +1,574 @@
+{
+ "stlite": {
+  "version": "1.14.0",
+  "url": "https://registry.npmjs.org/@stlite/browser/-/browser-1.14.0.tgz",
+  "integrity": "sha512-eK6cZNB6zSg/ijZ3HCXpvhToQhqjblb0Lrx+7ibHGvmOLAaZ3xdNDX2OnOznc/opa8TKPyQxjQnDg+fSrEUwmA=="
+ },
+ "pyodide": {
+  "version": "314.0.3",
+  "url": "https://github.com/pyodide/pyodide/releases/download/314.0.3/pyodide-core-314.0.3.tar.bz2",
+  "sha256": "49b651e9f406f9a9fb1b4db3bf61d871791a0415649fb7b113fe346c5ddb58bb",
+  "info": {
+   "abi_version": "2026_0",
+   "arch": "wasm32",
+   "platform": "emscripten_5_0_3",
+   "python": "3.14.0"
+  }
+ },
+ "packages": {
+  "altair": {
+   "depends": [
+    "typing-extensions",
+    "jinja2",
+    "jsonschema",
+    "packaging",
+    "narwhals"
+   ],
+   "file_name": "altair-6.0.0-py3-none-any.whl",
+   "imports": [
+    "altair"
+   ],
+   "install_dir": "site",
+   "name": "altair",
+   "package_type": "package",
+   "sha256": "bed35390f3c370873fc8b18194298759d146450a647ed3dc1b84625a11b21de9",
+   "unvendored_tests": false,
+   "version": "6.0.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/altair-6.0.0-py3-none-any.whl"
+  },
+  "anyio": {
+   "depends": [
+    "sniffio",
+    "typing-extensions"
+   ],
+   "file_name": "anyio-4.13.0-py3-none-any.whl",
+   "imports": [
+    "anyio"
+   ],
+   "install_dir": "site",
+   "name": "anyio",
+   "package_type": "package",
+   "sha256": "6e4139828bae2bdbc968ac43fafb20007af8fcd22b683f60d245ebd6992cbe3c",
+   "unvendored_tests": false,
+   "version": "4.13.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/anyio-4.13.0-py3-none-any.whl"
+  },
+  "attrs": {
+   "depends": [
+    "six"
+   ],
+   "file_name": "attrs-26.1.0-py3-none-any.whl",
+   "imports": [
+    "attr",
+    "attrs"
+   ],
+   "install_dir": "site",
+   "name": "attrs",
+   "package_type": "package",
+   "sha256": "b5f2e20d25fbeb55950af8cda6b5ef71d47e60872587d11ab6b6425b0d7c2c92",
+   "unvendored_tests": false,
+   "version": "26.1.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/attrs-26.1.0-py3-none-any.whl"
+  },
+  "cffi": {
+   "depends": [
+    "pycparser"
+   ],
+   "file_name": "cffi-2.0.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "cffi"
+   ],
+   "install_dir": "site",
+   "name": "cffi",
+   "package_type": "package",
+   "sha256": "757845812fc8d2c94b0f0fb664d542e7d6e098263fbb5cda3b89dca5d7eff6d3",
+   "unvendored_tests": false,
+   "version": "2.0.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/cffi-2.0.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "charset-normalizer": {
+   "depends": [],
+   "file_name": "charset_normalizer-3.4.7-py3-none-any.whl",
+   "imports": [
+    "charset_normalizer"
+   ],
+   "install_dir": "site",
+   "name": "charset-normalizer",
+   "package_type": "package",
+   "sha256": "fdb1aad0f2606f2c05b27de59beabd9c4fc897795996492ccc5e2b7ef2967248",
+   "unvendored_tests": false,
+   "version": "3.4.7",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/charset_normalizer-3.4.7-py3-none-any.whl"
+  },
+  "cryptography": {
+   "depends": [
+    "six",
+    "cffi"
+   ],
+   "file_name": "cryptography-47.0.0-cp314-abi3-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "cryptography"
+   ],
+   "install_dir": "site",
+   "name": "cryptography",
+   "package_type": "package",
+   "sha256": "4e0e7e8e47613dd96110c640b15ee525db72a47946b8b06f8bcd0377c403fc5a",
+   "unvendored_tests": false,
+   "version": "47.0.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/cryptography-47.0.0-cp314-abi3-pyemscripten_2026_0_wasm32.whl"
+  },
+  "itsdangerous": {
+   "name": "itsdangerous",
+   "version": "2.2.0",
+   "file_name": "itsdangerous-2.2.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl",
+   "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+   "imports": [
+    "itsdangerous"
+   ],
+   "depends": [],
+   "install_dir": "site",
+   "package_type": "package",
+   "unvendored_tests": false
+  },
+  "jinja2": {
+   "depends": [
+    "markupsafe"
+   ],
+   "file_name": "jinja2-3.1.6-py3-none-any.whl",
+   "imports": [
+    "jinja2"
+   ],
+   "install_dir": "site",
+   "name": "Jinja2",
+   "package_type": "package",
+   "sha256": "e92e71ef947608f60ab57f223b3c9ffedfa261a649d0301524a940ed393ee833",
+   "unvendored_tests": false,
+   "version": "3.1.6",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/jinja2-3.1.6-py3-none-any.whl"
+  },
+  "jsonschema": {
+   "depends": [
+    "attrs",
+    "pyrsistent",
+    "referencing",
+    "jsonschema-specifications"
+   ],
+   "file_name": "jsonschema-4.26.0-py3-none-any.whl",
+   "imports": [
+    "jsonschema"
+   ],
+   "install_dir": "site",
+   "name": "jsonschema",
+   "package_type": "package",
+   "sha256": "d2d29b9c8db3520b39feac084c913bbe79372f088ffb49fb59f44a1a7b57724a",
+   "unvendored_tests": true,
+   "version": "4.26.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/jsonschema-4.26.0-py3-none-any.whl"
+  },
+  "jsonschema-specifications": {
+   "name": "jsonschema-specifications",
+   "version": "2025.9.1",
+   "file_name": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+   "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+   "imports": [
+    "jsonschema_specifications"
+   ],
+   "depends": [
+    "referencing"
+   ],
+   "install_dir": "site",
+   "package_type": "package",
+   "unvendored_tests": false
+  },
+  "markupsafe": {
+   "depends": [],
+   "file_name": "markupsafe-3.0.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "markupsafe"
+   ],
+   "install_dir": "site",
+   "name": "MarkupSafe",
+   "package_type": "package",
+   "sha256": "70d3fb95b0946e2b4a2c182b4e10ddff5e498ebe2bb596a0aa179f0844c56c67",
+   "unvendored_tests": false,
+   "version": "3.0.3",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/markupsafe-3.0.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "micropip": {
+   "depends": [],
+   "file_name": "micropip-0.11.1-py3-none-any.whl",
+   "imports": [
+    "micropip"
+   ],
+   "install_dir": "site",
+   "name": "micropip",
+   "package_type": "package",
+   "sha256": "668cd1270f480ac9f93da4a2b4873a252743e4ad3da723d37a7e4c637c4f2314",
+   "unvendored_tests": false,
+   "version": "0.11.1",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/micropip-0.11.1-py3-none-any.whl"
+  },
+  "narwhals": {
+   "depends": [],
+   "file_name": "narwhals-2.18.1-py3-none-any.whl",
+   "imports": [
+    "narwhals"
+   ],
+   "install_dir": "site",
+   "name": "narwhals",
+   "package_type": "package",
+   "sha256": "d4a958aa61fca388a6f93ab733c4c45ebee05aaaf8e1cfb97d51987e0399f0bc",
+   "unvendored_tests": false,
+   "version": "2.18.1",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/narwhals-2.18.1-py3-none-any.whl"
+  },
+  "numpy": {
+   "depends": [],
+   "file_name": "numpy-2.4.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "numpy"
+   ],
+   "install_dir": "site",
+   "name": "numpy",
+   "package_type": "package",
+   "sha256": "0cad9c1b91f0082e4f959bc0e0bf5835a2efbba6ab3b1e9d1fe6e7e564cca98e",
+   "unvendored_tests": false,
+   "version": "2.4.3",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/numpy-2.4.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "packaging": {
+   "depends": [],
+   "file_name": "packaging-26.1-py3-none-any.whl",
+   "imports": [
+    "packaging"
+   ],
+   "install_dir": "site",
+   "name": "packaging",
+   "package_type": "package",
+   "sha256": "2719239437268bcea22845651a242f2c252e2ed984645161dd203546f2a52219",
+   "unvendored_tests": false,
+   "version": "26.1",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/packaging-26.1-py3-none-any.whl"
+  },
+  "pandas": {
+   "depends": [
+    "numpy",
+    "python-dateutil",
+    "pytz"
+   ],
+   "file_name": "pandas-3.0.2-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "pandas"
+   ],
+   "install_dir": "site",
+   "name": "pandas",
+   "package_type": "package",
+   "sha256": "51475a2026084c3b600566658fffc95efc5a71593472ab8a561d92a504a15a3e",
+   "unvendored_tests": true,
+   "version": "3.0.2",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pandas-3.0.2-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "pdfminer-six": {
+   "name": "pdfminer-six",
+   "version": "20260107",
+   "file_name": "pdfminer_six-20260107-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/20/8b/28c4eaec9d6b036a52cb44720408f26b1a143ca9bce76cc19e8f5de00ab4/pdfminer_six-20260107-py3-none-any.whl",
+   "sha256": "366585ba97e80dffa8f00cebe303d2f381884d8637af4ce422f1df3ef38111a9",
+   "imports": [
+    "pdfminer"
+   ],
+   "depends": [
+    "charset-normalizer",
+    "cryptography"
+   ],
+   "install_dir": "site",
+   "package_type": "package",
+   "unvendored_tests": false
+  },
+  "pdfplumber": {
+   "name": "pdfplumber",
+   "version": "0.11.10",
+   "file_name": "pdfplumber-0.11.10-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/a2/9a/07d658e1e7fad860f1c541ab941348125dbdab773be3a0afaf32361866c7/pdfplumber-0.11.10-py3-none-any.whl",
+   "sha256": "7741ea81bf165b474b153e6789d10d18e06b6ddcf3ec84289c3ef2fed6802580",
+   "imports": [
+    "pdfplumber"
+   ],
+   "depends": [
+    "pdfminer-six",
+    "pillow",
+    "pypdfium2"
+   ],
+   "install_dir": "site",
+   "package_type": "package",
+   "unvendored_tests": false
+  },
+  "pillow": {
+   "depends": [],
+   "file_name": "pillow-12.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "PIL"
+   ],
+   "install_dir": "site",
+   "name": "Pillow",
+   "package_type": "package",
+   "sha256": "a50d83a8a76d646768e99e93ed5bf365d0b83563fd8b597e77562e75c8f575a9",
+   "unvendored_tests": false,
+   "version": "12.2.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pillow-12.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "protobuf": {
+   "depends": [],
+   "file_name": "protobuf-7.34.1-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "google"
+   ],
+   "install_dir": "site",
+   "name": "protobuf",
+   "package_type": "package",
+   "sha256": "2337db4f407b60eb09fb041275d865b7cf8c4b5af66a410fb21b4ae2f4aefb66",
+   "unvendored_tests": false,
+   "version": "7.34.1",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/protobuf-7.34.1-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "pyarrow": {
+   "depends": [
+    "numpy",
+    "pandas",
+    "pyodide-unix-timezones"
+   ],
+   "file_name": "pyarrow-22.0.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "pyarrow"
+   ],
+   "install_dir": "site",
+   "name": "pyarrow",
+   "package_type": "package",
+   "sha256": "5ec8dcef05b34cdc452e65d7c4e88baaa9b7ff3a91cedb00529d1715d6bf5f0b",
+   "unvendored_tests": false,
+   "version": "22.0.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pyarrow-22.0.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "pycparser": {
+   "depends": [],
+   "file_name": "pycparser-3.0-py3-none-any.whl",
+   "imports": [
+    "pycparser"
+   ],
+   "install_dir": "site",
+   "name": "pycparser",
+   "package_type": "package",
+   "sha256": "fab73d094251fa60eef1b744db416f4f1fae95b18741b207870b65aa2f3479ed",
+   "unvendored_tests": false,
+   "version": "3.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pycparser-3.0-py3-none-any.whl"
+  },
+  "pyodide-http": {
+   "depends": [],
+   "file_name": "pyodide_http-0.2.2-py3-none-any.whl",
+   "imports": [
+    "pyodide_http"
+   ],
+   "install_dir": "site",
+   "name": "pyodide-http",
+   "package_type": "package",
+   "sha256": "c1bcb12d64854b0f5365ba34e684e04c389eaa8210eb3c5312db828e26fc3e35",
+   "unvendored_tests": false,
+   "version": "0.2.2",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pyodide_http-0.2.2-py3-none-any.whl"
+  },
+  "pyodide-unix-timezones": {
+   "depends": [],
+   "file_name": "pyodide_unix_timezones-1.0.0-py3-none-any.whl",
+   "imports": [
+    "unix_timezones"
+   ],
+   "install_dir": "site",
+   "name": "pyodide-unix-timezones",
+   "package_type": "package",
+   "sha256": "f2677e2cd3c636d14149a2130eeffe9d5bc30a32ed9e80ca455ca69ed23b3c17",
+   "unvendored_tests": false,
+   "version": "1.0.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pyodide_unix_timezones-1.0.0-py3-none-any.whl"
+  },
+  "pypdfium2": {
+   "name": "pypdfium2",
+   "version": "5.15.2",
+   "file_name": "pypdfium2-5.15.2-py3-none-pyemscripten_2026_0_wasm32.whl",
+   "url": "https://files.pythonhosted.org/packages/bd/4b/f3425e1f3759d2a6473cddbba5bdcc25ac0c49939921d568331fee16ca03/pypdfium2-5.15.2-py3-none-pyemscripten_2026_0_wasm32.whl",
+   "sha256": "51e380faf433899d3b07a40b3f6aa97b9ab61399e732280f4007dc7aa0d0694f",
+   "imports": [
+    "pypdfium2",
+    "pypdfium2_raw"
+   ],
+   "depends": [],
+   "install_dir": "site",
+   "package_type": "package",
+   "unvendored_tests": false
+  },
+  "pyrsistent": {
+   "depends": [],
+   "file_name": "pyrsistent-0.20.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "_pyrsistent_version",
+    "pyrsistent"
+   ],
+   "install_dir": "site",
+   "name": "pyrsistent",
+   "package_type": "package",
+   "sha256": "76419c4464827bcec17ac9ce1686d1d9b4a57b8e014d48d76de3f73c444c0034",
+   "unvendored_tests": false,
+   "version": "0.20.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pyrsistent-0.20.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "python-dateutil": {
+   "depends": [
+    "six"
+   ],
+   "file_name": "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+   "imports": [
+    "dateutil"
+   ],
+   "install_dir": "site",
+   "name": "python-dateutil",
+   "package_type": "package",
+   "sha256": "e0dad39eec43965d30ef0dbe870617bd5a7ca795c65fda722a7ab2bbd2b747e3",
+   "unvendored_tests": false,
+   "version": "2.9.0.post0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/python_dateutil-2.9.0.post0-py2.py3-none-any.whl"
+  },
+  "python-multipart": {
+   "name": "python-multipart",
+   "version": "0.0.37",
+   "file_name": "python_multipart-0.0.37-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl",
+   "sha256": "d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd",
+   "imports": [
+    "multipart",
+    "python_multipart"
+   ],
+   "depends": [],
+   "install_dir": "site",
+   "package_type": "package",
+   "unvendored_tests": false
+  },
+  "pytz": {
+   "depends": [],
+   "file_name": "pytz-2026.1.post1-py2.py3-none-any.whl",
+   "imports": [
+    "pytz"
+   ],
+   "install_dir": "site",
+   "name": "pytz",
+   "package_type": "package",
+   "sha256": "b746aea4d621b01e8c9c5e8e3a6498daecec99f5bffa429beaf3cd6483b14f61",
+   "unvendored_tests": false,
+   "version": "2026.1.post1",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/pytz-2026.1.post1-py2.py3-none-any.whl"
+  },
+  "referencing": {
+   "depends": [
+    "attrs",
+    "rpds-py",
+    "typing-extensions"
+   ],
+   "file_name": "referencing-0.37.0-py3-none-any.whl",
+   "imports": [
+    "referencing"
+   ],
+   "install_dir": "site",
+   "name": "referencing",
+   "package_type": "package",
+   "sha256": "ae7bf99d7fc3f1f3a44a208aa00ad39f1e89037b67a2f699a11887e432e84b0f",
+   "unvendored_tests": true,
+   "version": "0.37.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/referencing-0.37.0-py3-none-any.whl"
+  },
+  "rpds-py": {
+   "depends": [],
+   "file_name": "rpds_py-0.30.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "rpds"
+   ],
+   "install_dir": "site",
+   "name": "rpds-py",
+   "package_type": "package",
+   "sha256": "3b419aa82348a3b54e2e0c47d734bb91753175c7f75ec8e0315300728e761ceb",
+   "unvendored_tests": false,
+   "version": "0.30.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/rpds_py-0.30.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl"
+  },
+  "six": {
+   "depends": [],
+   "file_name": "six-1.17.0-py2.py3-none-any.whl",
+   "imports": [
+    "six"
+   ],
+   "install_dir": "site",
+   "name": "six",
+   "package_type": "package",
+   "sha256": "c6681057bd87fdec57e811b8e4007bad38deea284052817fa400d542c6423e2d",
+   "unvendored_tests": false,
+   "version": "1.17.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/six-1.17.0-py2.py3-none-any.whl"
+  },
+  "sniffio": {
+   "depends": [],
+   "file_name": "sniffio-1.3.1-py3-none-any.whl",
+   "imports": [
+    "sniffio"
+   ],
+   "install_dir": "site",
+   "name": "sniffio",
+   "package_type": "package",
+   "sha256": "4b7eb20cfa667229d721e3b41fd628633f7007a7296af1f731008728bd54145e",
+   "unvendored_tests": true,
+   "version": "1.3.1",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/sniffio-1.3.1-py3-none-any.whl"
+  },
+  "starlette": {
+   "depends": [],
+   "file_name": "starlette-1.0.0-py3-none-any.whl",
+   "imports": [
+    "starlette"
+   ],
+   "install_dir": "site",
+   "name": "starlette",
+   "package_type": "package",
+   "sha256": "640965ea4168a263473c08df5d86be6e6a64625d731e60ad637796faa2173d12",
+   "unvendored_tests": false,
+   "version": "1.0.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/starlette-1.0.0-py3-none-any.whl"
+  },
+  "typing-extensions": {
+   "depends": [],
+   "file_name": "typing_extensions-4.15.0-py3-none-any.whl",
+   "imports": [
+    "typing_extensions"
+   ],
+   "install_dir": "site",
+   "name": "typing-extensions",
+   "package_type": "package",
+   "sha256": "213fc049fb8bbea5f8369b06c7270cdddd634c2c000f721ce445e22473d66fd5",
+   "unvendored_tests": false,
+   "version": "4.15.0",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/typing_extensions-4.15.0-py3-none-any.whl"
+  },
+  "tzdata": {
+   "depends": [],
+   "file_name": "tzdata-2025.3-py2.py3-none-any.whl",
+   "imports": [
+    "tzdata"
+   ],
+   "install_dir": "site",
+   "name": "tzdata",
+   "package_type": "package",
+   "sha256": "717c97d3df7fbc3075a872585fec0e182e885853de99043b35ecb0c28c3abe15",
+   "unvendored_tests": false,
+   "version": "2025.3",
+   "url": "https://cdn.jsdelivr.net/pyodide/v314.0.3/full/tzdata-2025.3-py2.py3-none-any.whl"
+  }
+ }
+}
